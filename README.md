@@ -35,7 +35,8 @@ git clone https://github.com/eymdvz/agents_skills.git ~/shared/agents_skills
 }
 ```
 
-On this PC: `"skills": ["D:/Document/GitHub/eymdvz/agents_skills/skills"]`.
+On `D:/Document/GitHub` PC: `"skills": ["D:/Document/GitHub/eymdvz/agents_skills/skills"]`.
+On `PC CUSTOM` (this PC `C:\Users\PC CUSTOM\Documents\github\eymdvz`): `"skills": ["C:/Users/PC CUSTOM/Documents/github/eymdvz/agents_skills/skills"]`.
 Point at the `skills/` subfolder, not the repo root.
 
 **Option B — per-project (one repo only):**
@@ -44,7 +45,8 @@ Point at the `skills/` subfolder, not the repo root.
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["D:/Document/GitHub/eymdvz/agents_skills/skills"]
+  "skills": ["D:/Document/GitHub/eymdvz/agents_skills/skills"] // D:/Document/GitHub PC
+  // PC CUSTOM: ["C:/Users/PC CUSTOM/Documents/github/eymdvz/agents_skills/skills"]
 }
 ```
 
@@ -70,7 +72,8 @@ add it separately as an instruction/reference in global `opencode.jsonc`:
 
 ```jsonc
 {
-  "instructions": ["D:/Document/GitHub/eymdvz/agents_skills/AGENTS.md"]
+  "instructions": ["D:/Document/GitHub/eymdvz/agents_skills/AGENTS.md"] // D:/Document/GitHub PC
+  // PC CUSTOM: ["C:/Users/PC CUSTOM/Documents/github/eymdvz/agents_skills/AGENTS.md"]
 }
 ```
 
