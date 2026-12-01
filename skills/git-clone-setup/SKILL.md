@@ -5,7 +5,7 @@ description: Setup after git clone on Windows fresh or existing PC. Check Git/GC
 
 # Git clone setup (Windows)
 
-Auto-fix missing identity, ask before overwriting existing. Docs only + `git config --local` — never stage, commit, push, or change global `user.*`.
+Auto-fix missing identity, ask before overwriting existing. Docs only + `git config --local` (or global `includeIf` for multi-account) — never stage, commit, push, or set global `user.*` directly.
 
 ## 1 — Fresh-PC check (read-only)
 
@@ -24,6 +24,29 @@ Picker = push/pull identity only, not commit author.
 Run: `git rev-parse --show-toplevel`, `git config --local user.name`, `git config --local user.email`, `git remote -v`.
 If missing: set `git config --local user.name "Name"` / `git config --local user.email "mail"`.
 If exists but mismatched: ask before overwrite. Affects future commits only.
+
+## 3b — Multi-account folder pattern (optional, includeIf)
+
+For `Documents\github\<org>\` layout (e.g., `eymdvz`, `mamtj6dev`, `unija-info`) — future clones auto-inherit vs per-repo fix. Verified 2026-12-02 on `PC CUSTOM`.
+
+`~/.gitconfig`:
+```ini
+[includeIf "gitdir:C:/Users/NAME/Documents/github/eymdvz/"]
+	path = C:/Users/NAME/.gitconfig-eymdvz
+[includeIf "gitdir:C:/Users/NAME/Documents/github/mamtj6dev/"]
+	path = C:/Users/NAME/.gitconfig-mamtj6dev
+```
+
+`~/.gitconfig-eymdvz`:
+```ini
+[user]
+	name = eymdvz
+	email = eymdvz@example.com
+[credential "https://github.com"]
+	username = eymdvz
+```
+
+Add per org: `mkdir github/<org>`, create `~/.gitconfig-<org>`, `git config --global --add includeIf.gitdir:.../.path ...`. Existing repos pick it up; `git config user.email` should then resolve without `--local`. GCM stores one token per `username`; `git-credential-manager github list` to verify.
 
 ## 4 — Verify and stop
 
