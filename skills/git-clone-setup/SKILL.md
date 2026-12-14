@@ -12,7 +12,7 @@ Auto-fix missing identity, ask before overwriting existing. Docs only + `git con
 Run: `git --version`, `git-credential-manager --version`.
 If missing: install per `references/github-login.md`, then once per device:
 `git-credential-manager configure` + `git config --global credential.helper manager`.
-PowerShell note: GCM lives in `C:\Program Files\Git\mingw64\bin` — use full path, Git Bash, or `$env:Path += ";C:\Program Files\Git\mingw64\bin"`.
+PowerShell note: GCM lives under `C:\Program Files\Git\mingw64\bin` or `ucrt64\bin` depending on the Git build (verified 2026-12-15 on `PC CUSTOM`: `ucrt64`) — search `C:\Program Files\Git` if not on PATH, or use Git Bash.
 
 ## 2 — Login
 
