@@ -16,6 +16,16 @@ Central skill collection. Terse, verified-only, deltas only.
 * `DEV_NOTES.md`: update if it exists; if missing, ask permission before creating
 * Never stage, commit, or push unless explicitly asked
 
+## Sync (private repo, no HTTP catalog)
+
+* Push here / pull on other PCs via existing Git/GCM login —
+  never public Pages (mapping tables carry Gmails + Notion IDs)
+* Automation (opt-in per PC): Scheduled Task on logon + 30 min —
+  `git fetch` always; `pull --ff-only` only when
+  `git status --porcelain` is clean; dirty/diverged = skip + log behind-count
+* Log: `~/.opencode/agents-skills-sync.log` (per-PC, never committed)
+* Push stays manual — automation fixes forgotten pulls, never auto-pushes
+
 ## Index (global-safe only)
 
 * `session-handoff` — end-of-session wrap-up ritual
@@ -23,6 +33,7 @@ Central skill collection. Terse, verified-only, deltas only.
 * `browser-access` — real-Chrome driving via browse relay (per-profile pairing, per-PC mapping)
 * `notion-mcp-todolist` — repo TODO queues in Notion (sweep, triage, live % rollups)
 * `skills-checkup` — registry-vs-repo drift sweep + map refresh
+* `calendar-reminders` — recurring Google Calendar reminders via Notion Calendar (list writable calendars, RRULE, confirm)
 
 Per-repo `skills/` dirs hold repo-local skills only; `session-handoff`
 and `browser-access` live here (global registered set) and must not be

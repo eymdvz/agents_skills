@@ -16,12 +16,12 @@ git-credential-manager --version
 ```
 If that fails, reinstall Git for Windows with GCM checked, then run `git-credential-manager configure` once to register it with Git.
 
-> **Windows PowerShell note:** GCM lives in `mingw64\bin`, which Git Bash has on
-> PATH but PowerShell/CMD often don't — so the bare `git-credential-manager`
-> name may say "not recognized". Any of these work around it (same commands,
-> same result):
+> **Windows PowerShell note:** GCM lives in `ucrt64\bin` on newer Git
+> (`mingw64\bin` on older), which Git Bash has on PATH but PowerShell/CMD
+> often don't — so the bare `git-credential-manager` name may say
+> "not recognized". Any of these work around it (same commands, same result):
 > ```
-> & "C:\Program Files\Git\mingw64\bin\git-credential-manager.exe" --version
+> & "C:\Program Files\Git\ucrt64\bin\git-credential-manager.exe" --version
 > ```
 > or run the tutorial lines in **Git Bash** (`C:\Program Files\Git\bin\bash.exe`)
 > instead, or add it for the session:

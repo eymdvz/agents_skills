@@ -15,7 +15,18 @@ Run and keep the outputs:
 - `git status -sb` (what's dirty, what's untracked)
 - `git diff --stat` (size per file)
 - `git log --oneline -5` (what's already committed vs session work)
+- `git rev-list --count 'HEAD..@{u}'` (behind-count: if >0 and tree
+  clean, `git pull --ff-only` before starting)
 - Note deploy IDs + smoke/verify proof from the session, if any.
+- Capture the trace breadcrumb (verified in OpenCode Code Mode):
+  - `PC` — uppercase hostname cut at first dot (`PC_IKRAM`):
+    PowerShell `[Environment]::MachineName.ToUpper()`, POSIX
+    `hostname -s | tr a-z A-Z`, fallback `$COMPUTERNAME`
+  - `tool` — `opencode` | `claude-code` | `cursor` | `other`
+  - `chat` — OpenCode session id (`sessionID` global →
+    `opencode:///api/session/$sessionID`); `n/a` if not opencode or not
+    obtainable — never guess
+  - `project` — `projectID` from the same session payload, else `n/a`
 
 ## Step 2 — Detect docs layout (read-only)
 
@@ -38,6 +49,14 @@ Guides/conventions/rollups: only touch files that already exist.
 ## Step 3 — Checkpoint note (`DEV_NOTES.md`)
 
 Prepend `## Checkpoint N — <date> (<one-line arc>)`, newest-first.
+Directly under the heading emit the trace line (exact keys/separators,
+one line; unknown fields = `n/a`):
+```
+Trace: PC=PC_IKRAM | tool=opencode | chat=ses_d3a5… | project=d8d545…
+```
+Chat IDs are per-PC (local `opencode.db`) and resolve only on the
+machine named in `PC=`. Public/shared repos: use an alias from root
+`AGENTS.md` instead of the real hostname.
 Write to your next-window self — not just facts but the vibe, dynamic,
 and energy of this conversation. What does the next you need to instantly
 get back into this exact headspace? Include unique discoveries, current
@@ -84,5 +103,9 @@ the draft page body; % recomputes itself. Mapping lives there.
 ## Step 6 — Verify and stop
 
 Final `git status -sb`: confirm the ritual touched docs only, nothing
-staged, nothing pushed. Reply short: files touched + "then stopping".
+staged, nothing pushed. Confirm the top checkpoint's trace line hits
+`^Trace: PC=\S+ \| tool=\S+ \| chat=\S+ \| project=\S+$` (Windows:
+`Select-String -Path DEV_NOTES.md -Pattern '^Trace: PC=\S+ \| tool=\S+ \| chat=\S+ \| project=\S+$'`)
+— fix it if not. Reply short: files touched + the same trace one-liner
++ "then stopping".
 If no docs files existed, reply with the handoff summary instead.

@@ -1,5 +1,53 @@
 # DEV_NOTES.md — agents_skills
 
+## Checkpoint 5 — 2026-11-26 (calendar-reminders global skill)
+
+Owner asked for a reusable reminder skill after setting a 60-day Market Scope reminder by hand. Plan-mode decisions: calendar skill global, TTMS upkeep repo-local in marketer, index updates in both repos. Landed uncommitted.
+
+### What shipped (uncommitted)
+
+- New global `skills/calendar-reminders/SKILL.md`: Notion Calendar connector path to Google Calendar (list writable calendars, pick with owner, all-day or timed, RRULE examples, confirm `createdEvents`). No account IDs.
+- Registered in `AGENTS.md` global index and `SKILLS-MAP.md` (global table, freshness line 2026-11-26).
+- Marketer repo gets `skills/tiktok-audience-upkeep/` (TTMS build rules, auto-update settings, 60-day cutoff, package status, Eymdvz x work reminder). Registered in marketer `AGENTS.md` folder index and in `SKILLS-MAP.md` marketer row.
+- Live reminder created via `notion-calendar-create-events`: "Check Market Scope auto-update (every 60 days)", Eymdvz x work, first 26 Nov 2026 all-day, `RRULE:FREQ=DAILY;INTERVAL=60;COUNT=6`, Asia/Kuala_Lumpur.
+
+### Bugs + lessons
+
+13. Google Calendar has no direct tool here; the Notion Calendar connector is the only path, and it writes to the connected Google account. `list-calendars` first: read-only calendars (holidays, moon, imported) reject writes.
+14. "Every N days" = `FREQ=DAILY;INTERVAL=N`. `WEEKLY` only fits whole weeks.
+15. Market Scope packages built from an "Existing audience" inherit that package's frozen data. The RETARGET package showed 191K from an old source. Build from ACC instead.
+16. Market Scope "Video interactions" has categories only, no action or date setting. Large (about 19M for two categories); skipped.
+
+### Open threads
+
+- Owner: confirm `TTMS CONSIDERATION – OUDATED` (23198575) deletion; it was renamed rather than deleted.
+- Owner: push Consideration 7D (23230741) once confirmed; AD-CLICK (23230770) still processing.
+- Owner: commit/push decision for the Sync batch from Cp4 and this batch; nothing staged.
+- Repo DEV_NOTES in marketer (`repo-docs/DEV_NOTES.md`) not updated; owner call.
+
+## Checkpoint 4 — 2026-11-18 (sync automation: fetch/pull note + logon script)
+
+Owner in short-confirmation mode ("ok", "ok fix", "ok go") — fast loop, me executing. Arc: pre-commit status check → fixed AGENTS index gap + MAP freshness date → committed/pushed Cp2+Cp3 as `40e21f2` (first push attempt timed out silently, retry landed it) → multi-PC sync questions: HTTP catalog? No — mapping tables carry Gmails + Notion UUIDs, Pages is public with no auth, so parked. Landed instead: private-git sync note + per-PC auto-fetch script + Startup shortcut (Scheduler blocked by policy) + handoff behind-count guard. One Plan-mode interlude in the middle, lifted before implementation.
+
+### What shipped (commit `40e21f2` pushed; Sync batch uncommitted)
+
+- Pushed: `40e21f2` Global-only consolidation + relay + skills-checkup (6 files, +125). Tree clean vs `origin/main` after.
+- Uncommitted (3 files, +13): `AGENTS.md` new `## Sync` (private repo, no Pages + why; fetch-always/pull-when-clean; log path; push stays manual); `SKILLS-MAP.md` Freshness cross-ref to `## Sync`; `session-handoff` Step 1 gains behind-count check (`rev-list --count 'HEAD..@{u}'`, pull when clean) — the forget-to-pull net.
+- Per-PC, never committed (correct): `~/.opencode/agents-skills-sync.ps1` (fetch always; `pull --ff-only` only when `status --porcelain` clean; behind-count in log) + `agents-skills-sync.lnk` in Startup folder (hidden logon run). Tested fetch + behind-count (=0); full script run not executable from agent shell (see bug 11), first real run is next logon.
+
+### Bugs + lessons
+
+10. PowerShell `@{u}` must be quoted (`'HEAD..@{u}'`) — bare parses as a hashtable literal and `rev-list` dies. Fixed in script before shipping; Step 1 line uses quotes too.
+11. Agent shell runner can't launch `& script.ps1` or nested `powershell -File` ("ScriptBlock should only be specified..."). Validate logic inline per-command instead; the Startup task runs under its own `powershell.exe -File`, unaffected.
+12. `Register-ScheduledTask` denied (`0x80070005`) from agent shell AND owner's own terminal — policy blocks scheduler writes machine-wide. Startup-folder `.lnk` needs no rights (covers logon); there is no no-rights 30-min interval, so the interval is replaced by ritual (handoff behind-count), not by tech. Never promise scheduler on this box again without an admin-window proof.
+
+### Open threads
+
+- Owner: commit/push the 3-file Sync batch — decision pending, nothing staged.
+- Per other PC: copy ps1, edit `$Repo` first line to that PC's clone path, add same Startup shortcut.
+- Optional: admin-window scheduled task for the 30-min interval (logon + handoff-check already cover forgetting).
+- HTTP catalog parked: needs sanitized split (generic public + private overlay) before it can go anywhere public.
+
 ## Checkpoint 3 — 2026-11-15 (relay check + skills-checkup)
 
 Owner-driven follow-ups from a marketer session, all uncommitted. `browser-access` gains a Relay section (`pair --list` as first move: auto-starts stopped relay + shows pairing/`last seen`; stale `last seen` = extension not phoning home; `serve`/autostart opt-in with pros/cons). New global `skills-checkup` routine (operate-on-repos, never per-repo copies) + registered in SKILLS-MAP; first pass: marketer `tiktok-ads` on disk but missing from map row — added. `claude system/` bundle left untouched (other session active).
