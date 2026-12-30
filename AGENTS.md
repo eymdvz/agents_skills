@@ -34,6 +34,7 @@ Central skill collection. Terse, verified-only, deltas only.
 * `notion-mcp-todolist` — repo TODO queues in Notion (sweep, triage, live % rollups)
 * `skills-checkup` — registry-vs-repo drift sweep + map refresh
 * `calendar-reminders` — recurring Google Calendar reminders via Notion Calendar (list writable calendars, RRULE, confirm)
+* `i-have-adhd` — opt-in ADHD-shaped output style (upstream import, MIT; manual trigger / "stop adhd mode")
 
 Per-repo `skills/` dirs hold repo-local skills only; `session-handoff`
 and `browser-access` live here (global registered set) and must not be

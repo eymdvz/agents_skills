@@ -15,6 +15,7 @@ remote (universal); local paths differ per PC — resolve via the
 | `notion-mcp-todolist` | Repo TODO queues in Notion (sweep, triage, live % rollups) | `skills/notion-mcp-todolist/` |
 | `skills-checkup` | Registry-vs-repo drift sweep (missing/stale/orphaned) + map refresh | `skills/skills-checkup/` |
 | `calendar-reminders` | Recurring Google Calendar reminders via Notion Calendar (list writable calendars, RRULE, confirm) | `skills/calendar-reminders/` |
+| `i-have-adhd` | Opt-in ADHD-shaped output style (action-first, numbered steps, restated state; upstream body, MIT) | `skills/i-have-adhd/` |
 
 ## Per repo (repo-local skills only)
 
@@ -36,7 +37,7 @@ own `AGENTS.md`/docs, not in a shadow skill.
 
 ## Freshness
 
-Last refresh: 2026-11-26 (added global `calendar-reminders`, marketer `tiktok-audience-upkeep`).
+Last refresh: 2026-12-30 (added global `i-have-adhd`).
 Hand-maintained. When skills are added, removed, or re-homed, update
 this file in the same session (wrap-up Step 5b covers it). If in
 doubt, re-sweep: global `skills/` + each mapped repo's `skills/`.

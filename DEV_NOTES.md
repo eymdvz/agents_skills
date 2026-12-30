@@ -1,5 +1,30 @@
 # DEV_NOTES.md — agents_skills
 
+## Checkpoint 6 — 2026-12-30 (i-have-adhd global skill, upstream body)
+
+Trace: PC=PC_IKRAM | tool=opencode | chat=ses_d3a5a8416ffdVkAd45SyqkX21d | project=d8d5452586de19790df86209be76c49aa29c6299
+
+Plan-mode design chat, then build. Owner pasted an older trimmed copy of `ayghri/i-have-adhd` and asked how it compared; upstream turned out to carry the missing safety rails (persistence + off switch, harness/task exceptions, presentation-only rule 9). Slow, compare-first session: owner weighed opt-in vs always-on vs per-PC default, asked "which is better" twice, and landed on opt-in with `adhd mode` as the trigger. Tone: short confirmations ("ok go"), one decision per turn. Next-you: the skill is installed but unpushed and the trigger has not been live-tested in a fresh chat yet.
+
+### What shipped (uncommitted)
+
+- New global `skills/i-have-adhd/SKILL.md`: upstream body verbatim (MIT kept in frontmatter); description line extended with trigger phrases `adhd mode` / `use i-have-adhd`; off stays `stop adhd mode` / `normal mode`. Byte-compare against upstream done before the description edit.
+- Registered in `AGENTS.md` global index and `SKILLS-MAP.md` (global table, freshness line 2026-12-30); this checkpoint in `DEV_NOTES.md`.
+- No PC-specific setup; other PCs get it on next pull.
+
+### Bugs + lessons
+
+17. Pasted skill text was a stale, trimmed fork of upstream — missing frontmatter (invisible to discovery), persistence/off switch, harness + task exceptions, and the rule 9 retention rewrite. Always diff a pasted skill against upstream raw before adopting; never trust a paste as current.
+18. Upstream frontmatter `disable-model-invocation: true` is a Claude Code field OpenCode ignores, and upstream's description named only `/i-have-adhd` plus the off phrase. OpenCode trigger control is description wording alone: always name the exact ON phrases the user will type (here: `adhd mode`, `use i-have-adhd`); never rely on an implied trigger.
+19. "reexplain" was rejected as a trigger because it collides with the skill's own "explain fully" exception. Never pick an overloaded everyday word for a mode switch; pick a distinct token like `adhd mode`.
+
+### Open threads
+
+- Owner: commit/push decision for this batch (`AGENTS.md`, `DEV_NOTES.md`, `SKILLS-MAP.md`, new `skills/i-have-adhd/`); nothing staged.
+- Optional per-PC: local `AGENTS.md` line "default to i-have-adhd unless I say normal mode" — not installed.
+- Verify trigger in a fresh session: `adhd mode` should load; casual message should not.
+- Step 5c Notion mirror: skipped — `agents_skills` not in the mapped Todos databases.
+
 ## Checkpoint 5 — 2026-11-26 (calendar-reminders global skill)
 
 Owner asked for a reusable reminder skill after setting a 60-day Market Scope reminder by hand. Plan-mode decisions: calendar skill global, TTMS upkeep repo-local in marketer, index updates in both repos. Landed uncommitted.
