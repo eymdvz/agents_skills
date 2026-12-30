@@ -1,5 +1,19 @@
 # DEV_NOTES.md — agents_skills
 
+## Checkpoint 7 — 2026-12-30 (global concise-output line)
+
+Trace: PC=PC_IKRAM | tool=opencode | chat=ses_d3a5a8416ffdVkAd45SyqkX21d | project=d8d5452586de19790df86209be76c49aa29c6299
+
+Owner asked about `JuliusBrussee/caveman` after the i-have-adhd import; research showed the skill only trims output (~8–10%) and adds ~1.2–1.8k input tokens per turn, while the proxy carries the real input savings. Verdict: skip caveman, add one standing line instead. Owner in Plan mode chose global + other PCs via this repo.
+
+### What shipped
+
+- `AGENTS.md`: new `## Output style` section with `* Keep responses concise.` — repo `AGENTS.md` is already wired as a global instruction in `~/.config/opencode/opencode.json` on this PC (`instructions` array); other PCs pointing `instructions` at the same file get it on next sync pull. No skill, no trigger, ~4 extra tokens per session.
+
+### Open threads
+
+- Other PCs: confirm their global `opencode.jsonc` has `"instructions": ["<clone>/agents_skills/AGENTS.md"]`; PCs pointing only `skills` won't get the line.
+
 ## Checkpoint 6 — 2026-12-30 (i-have-adhd global skill, upstream body)
 
 Trace: PC=PC_IKRAM | tool=opencode | chat=ses_d3a5a8416ffdVkAd45SyqkX21d | project=d8d5452586de19790df86209be76c49aa29c6299

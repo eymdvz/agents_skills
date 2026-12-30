@@ -2,6 +2,10 @@
 
 Central skill collection. Terse, verified-only, deltas only.
 
+## Output style
+
+* Keep responses concise.
+
 ## Layout
 
 * `skills/<skill-id>/SKILL.md` (+ optional `references/`, `scripts/`)
