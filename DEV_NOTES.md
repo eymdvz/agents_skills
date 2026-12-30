@@ -1,5 +1,21 @@
 # DEV_NOTES.md — agents_skills
 
+## Checkpoint 8 — 2026-12-31 (calendar-reminders chat deep link + delivery targets)
+
+Trace: PC=PC_IKRAM | tool=opencode | chat=ses_d3a5a8416ffdVkAd45SyqkX21d | project=d8d5452586de19790df86209be76c49aa29c6299
+
+Owner asked (Plan mode) whether reminders can land in OpenCode chat and whether a calendar event can point back to that chat. Confirmed: automation prompt already nudges the creating session by default; `opencode://session/<id>` deep link (Desktop 2.4.4+) goes in the event description.
+
+### What shipped
+
+- `skills/calendar-reminders/SKILL.md`: new `## Delivery target` section (default creating session, dedicated reminders chat via `to.session`, fresh child via `to.subagent`); Google step 4 description now appends `Chat: opencode://session/<ses_id>`; rules line for the deep-link format + Command Palette fallback.
+- `SKILLS-MAP.md`: calendar-reminders row updated, freshness 2026-12-31.
+
+### Open threads
+
+- Dedicated reminders-chat session not created yet — owner call if wanted.
+- Desktop notification/sound (`attention.notifications` / `attention.sound` in `cli.json`) still off; not verified that automation prompts trigger an OS notification.
+
 ## Checkpoint 7 — 2026-12-30 (global concise-output line)
 
 Trace: PC=PC_IKRAM | tool=opencode | chat=ses_d3a5a8416ffdVkAd45SyqkX21d | project=d8d5452586de19790df86209be76c49aa29c6299

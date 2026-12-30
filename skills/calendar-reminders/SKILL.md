@@ -20,6 +20,17 @@ Calls run inside Code Mode `execute` as `tools.automation.*` and
 2. **Ask calendar.** "Need to add to Eymdvz x work calendar or not?" Never assume yes.
 3. **If yes, Google steps below.** If no, stop after the nudge.
 
+## Delivery target
+
+- Chat nudge defaults to the session where the reminder was created
+  (`to` omitted).
+- Dedicated reminders chat: create or reuse one session (`ses_…`) and set
+  `action.to: { session: "ses_…" }`. One central chat for all reminders.
+- Fresh child per fire: `action.to: { subagent: "<agent>" }` — isolated,
+  does not report back to the parent session.
+- Calendar description links to the same target session:
+  `Chat: opencode://session/<ses_id>`.
+
 ## Google steps (only on yes)
 
 1. **List calendars first.** `tools.notion["notion-calendar-list-calendars"]({})`.
@@ -32,7 +43,10 @@ Calls run inside Code Mode `execute` as `tools.automation.*` and
 4. **Create the event** with `tools.notion["notion-calendar-create-events"]({…})`:
    - `timeZone`: IANA name, e.g. `Asia/Kuala_Lumpur`.
    - `events[0].summary`: short title that says what to do.
-   - `events[0].description`: the action, so the reminder works alone.
+   - `events[0].description`: the action, so the reminder works alone, plus
+     a chat reference so the calendar says which OpenCode chat to open:
+     `Chat: opencode://session/<ses_id>` (use the nudge target's session
+     ID — the creating session by default; `sessionID` global in Code Mode).
    - `events[0].period`: all-day = `{type:"DATE", start:{date}, end:{date+1}}`.
      Timed = `{type:"DATE_TIME", start:{dateTime, timeZone}, end:{…}}`.
    - `events[0].recurrenceRules`: RRULE strings, e.g.
@@ -53,4 +67,7 @@ Calls run inside Code Mode `execute` as `tools.automation.*` and
   calendar from a prior list or create call.
 - Do not put account IDs or personal calendar names in shared docs; keep
   them in the repo skill that uses this reminder.
+- OpenCode chat deep link format: `opencode://session/<ses_id>` (Desktop
+  2.4.4+). If Google Calendar shows it as plain text, copy it into the
+  browser/Desktop; fallback: paste `ses_…` into the Command Palette.
 - Read-only errors mean the calendar is not writable: go back to step 1.

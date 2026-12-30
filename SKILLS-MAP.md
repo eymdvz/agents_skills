@@ -14,7 +14,7 @@ remote (universal); local paths differ per PC — resolve via the
 | `browser-access` | Real-Chrome driving via browse relay (per-profile pairing, per-PC mapping) | `skills/browser-access/` |
 | `notion-mcp-todolist` | Repo TODO queues in Notion (sweep, triage, live % rollups) | `skills/notion-mcp-todolist/` |
 | `skills-checkup` | Registry-vs-repo drift sweep (missing/stale/orphaned) + map refresh | `skills/skills-checkup/` |
-| `calendar-reminders` | Recurring Google Calendar reminders via Notion Calendar (list writable calendars, RRULE, confirm) | `skills/calendar-reminders/` |
+| `calendar-reminders` | opencode chat nudge + Google Calendar via Notion Calendar (RRULE, chat deep link, confirm) | `skills/calendar-reminders/` |
 | `i-have-adhd` | Opt-in ADHD-shaped output style (action-first, numbered steps, restated state; upstream body, MIT) | `skills/i-have-adhd/` |
 
 ## Per repo (repo-local skills only)
@@ -37,7 +37,7 @@ own `AGENTS.md`/docs, not in a shadow skill.
 
 ## Freshness
 
-Last refresh: 2026-12-30 (added global `i-have-adhd`).
+Last refresh: 2026-12-31 (calendar-reminders chat deep link + delivery targets).
 Hand-maintained. When skills are added, removed, or re-homed, update
 this file in the same session (wrap-up Step 5b covers it). If in
 doubt, re-sweep: global `skills/` + each mapped repo's `skills/`.
